@@ -12,4 +12,4 @@ Gemini is optional for local rules. To enable the AI preview, provide `GOOGLE_AP
 
 Run `gradlew.bat clean check` on Windows or `./gradlew clean check` on macOS/Linux. This runs the JUnit suite, enforces the configured 70% minimum line coverage for the tested scope, and runs PMD on production sources. The workflow saves the test, coverage, and PMD reports as a build artifact.
 
-Current evidence is in [`docs/`](docs/): test plan, defect log, pattern note, coverage and static-analysis scope. Coverage deliberately excludes JavaFX UI classes and the external Gemini adapter; see [`docs/test-plan.md`](docs/test-plan.md) for the measured scope and limitations.
+Current evidence is in [`docs/`](docs/): the [final project report](docs/Jumbled_Final_Project_Report.docx), test plan, defect log, pattern note, coverage and static-analysis scope. Coverage deliberately excludes JavaFX UI classes and the external Gemini adapter; see [`docs/test-plan.md`](docs/test-plan.md) for the measured scope and limitations.
