@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HistoryStore.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">jumbled-desktop</a> &gt; <a href="index.source.html" class="el_package">com.example.jumbleddesktop</a> &gt; <span class="el_source">HistoryStore.java</span></div><h1>HistoryStore.java</h1><pre class="source lang-java linenums">package com.example.jumbleddesktop;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Properties;
+import java.util.UUID;
+
+/** Persistent record of successful Jumbled moves, used to restore an applied batch. */
+public final class HistoryStore {
+    private static final String COUNT_PROPERTY = &quot;count&quot;;
+    private static final String ITEM_PROPERTY_PREFIX = &quot;item.&quot;;
+    private final Path directory;
+
+    public HistoryStore() {
+<span class="nc" id="L25">        this(defaultDirectory());</span>
+<span class="nc" id="L26">    }</span>
+
+<span class="fc" id="L28">    HistoryStore(Path directory) {</span>
+<span class="fc" id="L29">        this.directory = directory.toAbsolutePath().normalize();</span>
+<span class="fc" id="L30">    }</span>
+
+    private static Path defaultDirectory() {
+<span class="nc" id="L33">        String appData = System.getenv(&quot;APPDATA&quot;);</span>
+<span class="nc bnc" id="L34" title="All 4 branches missed.">        Path base = appData == null || appData.isBlank()</span>
+<span class="nc" id="L35">                ? Path.of(System.getProperty(&quot;user.home&quot;), &quot;.jumbled&quot;)</span>
+<span class="nc" id="L36">                : Path.of(appData, &quot;Jumbled&quot;);</span>
+<span class="nc" id="L37">        return base.resolve(&quot;history&quot;);</span>
+    }
+
+    public synchronized String begin(Path root) throws IOException {
+<span class="fc" id="L41">        Files.createDirectories(directory);</span>
+<span class="fc" id="L42">        String id = UUID.randomUUID().toString();</span>
+<span class="fc" id="L43">        Properties properties = new Properties();</span>
+<span class="fc" id="L44">        properties.setProperty(&quot;id&quot;, id);</span>
+<span class="fc" id="L45">        properties.setProperty(&quot;createdAt&quot;, Instant.now().toString());</span>
+<span class="fc" id="L46">        properties.setProperty(&quot;root&quot;, root.toAbsolutePath().normalize().toString());</span>
+<span class="fc" id="L47">        properties.setProperty(COUNT_PROPERTY, &quot;0&quot;);</span>
+<span class="fc" id="L48">        write(id, properties);</span>
+<span class="fc" id="L49">        return id;</span>
+    }
+
+    public synchronized void record(String id, Path original, Path current) throws IOException {
+<span class="fc" id="L53">        Properties properties = read(id);</span>
+<span class="fc" id="L54">        int count = Integer.parseInt(properties.getProperty(COUNT_PROPERTY, &quot;0&quot;));</span>
+<span class="fc" id="L55">        properties.setProperty(ITEM_PROPERTY_PREFIX + count + &quot;.original&quot;, original.toAbsolutePath().normalize().toString());</span>
+<span class="fc" id="L56">        properties.setProperty(ITEM_PROPERTY_PREFIX + count + &quot;.current&quot;, current.toAbsolutePath().normalize().toString());</span>
+<span class="fc" id="L57">        properties.setProperty(ITEM_PROPERTY_PREFIX + count + &quot;.restored&quot;, &quot;false&quot;);</span>
+<span class="fc" id="L58">        properties.setProperty(COUNT_PROPERTY, Integer.toString(count + 1));</span>
+<span class="fc" id="L59">        write(id, properties);</span>
+<span class="fc" id="L60">    }</span>
+
+    public synchronized List&lt;Batch&gt; list() throws IOException {
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        if (Files.notExists(directory)) return List.of();</span>
+<span class="fc" id="L64">        List&lt;Batch&gt; batches = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L65">        try (var files = Files.list(directory)) {</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">            for (Path file : files.filter(path -&gt; path.getFileName().toString().endsWith(&quot;.properties&quot;)).toList()) {</span>
+<span class="fc" id="L67">                Properties properties = new Properties();</span>
+<span class="fc" id="L68">                try (Reader reader = Files.newBufferedReader(file)) { properties.load(reader); }</span>
+<span class="fc" id="L69">                int count = Integer.parseInt(properties.getProperty(COUNT_PROPERTY, &quot;0&quot;));</span>
+<span class="fc" id="L70">                List&lt;Item&gt; items = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">                for (int i = 0; i &lt; count; i++) {</span>
+<span class="fc" id="L72">                    items.add(new Item(Path.of(properties.getProperty(ITEM_PROPERTY_PREFIX + i + &quot;.original&quot;)),</span>
+<span class="fc" id="L73">                            Path.of(properties.getProperty(ITEM_PROPERTY_PREFIX + i + &quot;.current&quot;)),</span>
+<span class="fc" id="L74">                            Boolean.parseBoolean(properties.getProperty(ITEM_PROPERTY_PREFIX + i + &quot;.restored&quot;, &quot;false&quot;))));</span>
+                }
+<span class="fc" id="L76">                batches.add(new Batch(properties.getProperty(&quot;id&quot;), Instant.parse(properties.getProperty(&quot;createdAt&quot;)),</span>
+<span class="fc" id="L77">                        Path.of(properties.getProperty(&quot;root&quot;)), List.copyOf(items)));</span>
+<span class="fc" id="L78">            }</span>
+        }
+<span class="fc" id="L80">        batches.sort(Comparator.comparing(Batch::createdAt).reversed());</span>
+<span class="fc" id="L81">        return List.copyOf(batches);</span>
+    }
+
+    /** Restores every still-restorable item in one batch. Each successful item is persisted immediately. */
+    public synchronized RestoreResult restore(String id) throws IOException {
+<span class="fc" id="L86">        Properties properties = read(id);</span>
+<span class="fc" id="L87">        Path root = Path.of(properties.getProperty(&quot;root&quot;)).toAbsolutePath().normalize();</span>
+<span class="fc" id="L88">        int count = Integer.parseInt(properties.getProperty(COUNT_PROPERTY, &quot;0&quot;));</span>
+<span class="fc" id="L89">        int restored = 0;</span>
+<span class="fc" id="L90">        List&lt;String&gt; failures = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        for (int i = count - 1; i &gt;= 0; i--) {</span>
+<span class="fc" id="L92">            String prefix = ITEM_PROPERTY_PREFIX + i + &quot;.&quot;;</span>
+<span class="pc bpc" id="L93" title="1 of 2 branches missed.">            if (Boolean.parseBoolean(properties.getProperty(prefix + &quot;restored&quot;, &quot;false&quot;))) continue;</span>
+<span class="fc" id="L94">            Path original = Path.of(properties.getProperty(prefix + &quot;original&quot;)).toAbsolutePath().normalize();</span>
+<span class="fc" id="L95">            Path current = Path.of(properties.getProperty(prefix + &quot;current&quot;)).toAbsolutePath().normalize();</span>
+<span class="pc bpc" id="L96" title="2 of 4 branches missed.">            if (!original.startsWith(root) || !current.startsWith(root)) {</span>
+<span class="nc" id="L97">                failures.add(current.getFileName() + &quot;: saved history path is outside the original folder&quot;);</span>
+<span class="nc" id="L98">                continue;</span>
+            }
+<span class="pc bpc" id="L100" title="1 of 2 branches missed.">            if (!Files.isRegularFile(current, LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="nc" id="L101">                failures.add(current.getFileName() + &quot;: file is missing from its applied location&quot;);</span>
+<span class="nc" id="L102">                continue;</span>
+            }
+<span class="fc bfc" id="L104" title="All 2 branches covered.">            if (Files.exists(original, LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="fc" id="L105">                failures.add(original.getFileName() + &quot;: original location is occupied; nothing was overwritten&quot;);</span>
+<span class="fc" id="L106">                continue;</span>
+            }
+            try {
+<span class="fc" id="L109">                Files.createDirectories(original.getParent());</span>
+<span class="fc" id="L110">                Files.move(current, original);</span>
+<span class="fc" id="L111">                properties.setProperty(prefix + &quot;restored&quot;, &quot;true&quot;);</span>
+<span class="fc" id="L112">                write(id, properties);</span>
+<span class="fc" id="L113">                restored++;</span>
+<span class="nc" id="L114">            } catch (IOException | SecurityException error) {</span>
+<span class="nc bnc" id="L115" title="All 2 branches missed.">                failures.add(current.getFileName() + &quot;: &quot; + (error.getMessage() == null ? &quot;could not restore&quot; : error.getMessage()));</span>
+<span class="fc" id="L116">            }</span>
+        }
+<span class="fc" id="L118">        return new RestoreResult(restored, List.copyOf(failures));</span>
+    }
+
+    private Properties read(String id) throws IOException {
+<span class="pc bpc" id="L122" title="1 of 4 branches missed.">        if (id == null || !id.matches(&quot;[0-9a-fA-F-]{36}&quot;)) throw new IOException(&quot;Invalid history entry.&quot;);</span>
+<span class="fc" id="L123">        Path file = directory.resolve(id + &quot;.properties&quot;);</span>
+<span class="fc" id="L124">        Properties properties = new Properties();</span>
+<span class="fc" id="L125">        try (Reader reader = Files.newBufferedReader(file)) { properties.load(reader); }</span>
+<span class="fc" id="L126">        return properties;</span>
+    }
+
+    private void write(String id, Properties properties) throws IOException {
+<span class="fc" id="L130">        Files.createDirectories(directory);</span>
+<span class="fc" id="L131">        Path target = directory.resolve(id + &quot;.properties&quot;);</span>
+<span class="fc" id="L132">        Path temporary = directory.resolve(id + &quot;.tmp&quot;);</span>
+<span class="fc" id="L133">        try (Writer writer = Files.newBufferedWriter(temporary)) { properties.store(writer, &quot;Jumbled applied changes&quot;); }</span>
+        try {
+<span class="fc" id="L135">            Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);</span>
+<span class="nc" id="L136">        } catch (AtomicMoveNotSupportedException error) {</span>
+<span class="nc" id="L137">            Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L138">        }</span>
+<span class="fc" id="L139">    }</span>
+
+<span class="fc" id="L141">    public record Item(Path original, Path current, boolean restored) {}</span>
+    public record Batch(String id, Instant createdAt, Path root, List&lt;Item&gt; items) {
+<span class="fc" id="L143">        public Batch { items = List.copyOf(items); }</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">        public long pendingCount() { return items.stream().filter(item -&gt; !item.restored()).count(); }</span>
+    }
+    public record RestoreResult(int restored, List&lt;String&gt; failures) {
+<span class="fc" id="L147">        public RestoreResult { failures = List.copyOf(failures); }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

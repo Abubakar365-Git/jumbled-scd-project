@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LocalMovePlanner.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">jumbled-desktop</a> &gt; <a href="index.source.html" class="el_package">com.example.jumbled.core</a> &gt; <span class="el_source">LocalMovePlanner.java</span></div><h1>LocalMovePlanner.java</h1><pre class="source lang-java linenums">package com.example.jumbled.core;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+<span class="fc" id="L8">public class LocalMovePlanner implements MovePlanner {</span>
+
+<span class="fc" id="L10">    private static final Pattern MOVE_GROUP = Pattern.compile(</span>
+            &quot;^move\\s+all\\s+(?:pdfs|\\.([a-z0-9]+)\\s+files)\\s+into\\s+(.+)$&quot;,
+            Pattern.CASE_INSENSITIVE
+    );
+
+<span class="fc" id="L15">    private static final Pattern MOVE_ONE = Pattern.compile(</span>
+            &quot;^move\\s+(?:only\\s+)?(.+?)\\s+into\\s+(.+)$&quot;,
+            Pattern.CASE_INSENSITIVE
+    );
+
+    @Override
+    @SuppressWarnings(&quot;PMD.AvoidLiteralsInIfCondition&quot;)
+    public List&lt;MoveProposal&gt; plan(String instruction, List&lt;String&gt; availableFiles) {
+<span class="fc" id="L23">        String text = instruction.strip();</span>
+<span class="fc" id="L24">        Matcher group = MOVE_GROUP.matcher(text);</span>
+
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (group.matches()) {</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">            String extension = group.group(1) == null ? &quot;pdf&quot; : group.group(1);</span>
+<span class="fc" id="L28">            String suffix = &quot;.&quot; + extension.toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L29">            String folder = group.group(2).strip();</span>
+
+<span class="fc" id="L31">            return availableFiles.stream()</span>
+<span class="fc" id="L32">                    .filter(name -&gt; name.toLowerCase(Locale.ROOT).endsWith(suffix))</span>
+<span class="fc" id="L33">                    .sorted()</span>
+<span class="fc" id="L34">                    .map(name -&gt; new MoveProposal(name, folder))</span>
+<span class="fc" id="L35">                    .toList();</span>
+        }
+
+<span class="fc" id="L38">        Matcher single = MOVE_ONE.matcher(text);</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (!single.matches()) {</span>
+<span class="fc" id="L40">            throw new IllegalArgumentException(</span>
+                    &quot;Try: Move only notes.pdf into Labs, or Move all PDFs into Labs.&quot;
+            );
+        }
+
+<span class="fc" id="L45">        String requested = single.group(1).strip();</span>
+<span class="fc" id="L46">        String folder = single.group(2).strip();</span>
+
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        if (availableFiles.contains(requested)) {</span>
+<span class="fc" id="L49">            return List.of(new MoveProposal(requested, folder));</span>
+        }
+
+<span class="fc" id="L52">        List&lt;String&gt; matches = availableFiles.stream()</span>
+<span class="fc" id="L53">                .filter(name -&gt; name.equalsIgnoreCase(requested))</span>
+<span class="fc" id="L54">                .toList();</span>
+
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (matches.isEmpty()) {</span>
+<span class="fc" id="L57">            throw new IllegalArgumentException(&quot;File not found: &quot; + requested);</span>
+        }
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (matches.size() &gt; 1) {</span>
+<span class="fc" id="L60">            throw new IllegalArgumentException(&quot;Use the exact capitalization: &quot; + requested);</span>
+        }
+
+<span class="fc" id="L63">        return List.of(new MoveProposal(matches.get(0), folder));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

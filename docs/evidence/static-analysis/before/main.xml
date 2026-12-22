@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.29.0" timestamp="2026-12-23T00:18:32.492">
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbled\core\LocalMovePlanner.java">
+<violation beginline="58" endline="58" begincolumn="30" endcolumn="31" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.example.jumbled.core" class="LocalMovePlanner" method="plan" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals such as 1 in if statements
+</violation>
+</file>
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbleddesktop\GeminiConfiguration.java">
+<violation beginline="18" endline="18" begincolumn="36" endcolumn="42" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiConfiguration" variable="apiKey" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field apiKey has the same name as a method
+</violation>
+<violation beginline="19" endline="19" begincolumn="26" endcolumn="31" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiConfiguration" variable="model" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field model has the same name as a method
+</violation>
+<violation beginline="20" endline="20" begincolumn="32" endcolumn="46" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiConfiguration" variable="fallbackModels" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field fallbackModels has the same name as a method
+</violation>
+</file>
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbleddesktop\GeminiConnectionSmokeTest.java">
+<violation beginline="6" endline="6" begincolumn="20" endcolumn="45" rule="TestClassWithoutTestCases" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiConnectionSmokeTest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#testclasswithouttestcases" priority="3">
+The class 'GeminiConnectionSmokeTest' might be a test class, but it contains no test cases.
+</violation>
+</file>
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbleddesktop\GeminiService.java">
+<violation beginline="53" endline="53" begincolumn="18" endcolumn="34" rule="AvoidCatchingGenericException" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiService" method="testConnection" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidcatchinggenericexception" priority="3">
+Avoid catching RuntimeException in try-catch block
+</violation>
+<violation beginline="109" endline="109" begincolumn="21" endcolumn="33" rule="AssignmentInOperand" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiService" method="buildRequestContent" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#assignmentinoperand" priority="3">
+Avoid assignment to imageCount in operand
+</violation>
+<violation beginline="179" endline="179" begincolumn="18" endcolumn="34" rule="AvoidCatchingGenericException" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiService" method="requestPlan" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidcatchinggenericexception" priority="3">
+Avoid catching RuntimeException in try-catch block
+</violation>
+<violation beginline="321" endline="321" begincolumn="31" endcolumn="53" rule="MissingSerialVersionUID" ruleset="Error Prone" package="com.example.jumbleddesktop" class="GeminiService.GeminiServiceException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#missingserialversionuid" priority="3">
+Classes implementing Serializable should set a serialVersionUID
+</violation>
+</file>
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbleddesktop\HelloController.java">
+<violation beginline="101" endline="101" begincolumn="50" endcolumn="58" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HelloController" method="showPage" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "active" appears 4 times in this file; the first occurrence is on line 101
+</violation>
+<violation beginline="151" endline="151" begincolumn="48" endcolumn="87" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HelloController" method="onChooseFolderClick" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "This folder has no files to organize." appears 4 times in this file; the first occurrence is on line 151
+</violation>
+<violation beginline="200" endline="200" begincolumn="26" endcolumn="39" rule="AssignmentInOperand" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HelloController" method="onAIPreviewClick" variable="requestId" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#assignmentinoperand" priority="3">
+Avoid assignment to aiRequestId in operand
+</violation>
+<violation beginline="268" endline="268" begincolumn="17" endcolumn="34" rule="CompareObjectsWithEquals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HelloController" method="reviewImageNames" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#compareobjectswithequals" priority="3">
+Use equals() to compare object references.
+</violation>
+<violation beginline="345" endline="345" begincolumn="62" endcolumn="70" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HelloController" method="onApplyAIChangesClick" variable="row" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "failed" appears 4 times in this file; the first occurrence is on line 345
+</violation>
+</file>
+<file name="PROJECT_ROOT\src\main\java\com\example\jumbleddesktop\HistoryStore.java">
+<violation beginline="45" endline="45" begincolumn="32" endcolumn="39" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HistoryStore" method="begin" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "count" appears 5 times in this file; the first occurrence is on line 45
+</violation>
+<violation beginline="53" endline="53" begincolumn="32" endcolumn="39" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.example.jumbleddesktop" class="HistoryStore" method="record" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.29.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "item." appears 7 times in this file; the first occurrence is on line 53
+</violation>
+</file>
+</pmd>

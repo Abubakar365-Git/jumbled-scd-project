@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DesktopMoveExecutor.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">jumbled-desktop</a> &gt; <a href="index.source.html" class="el_package">com.example.jumbleddesktop</a> &gt; <span class="el_source">DesktopMoveExecutor.java</span></div><h1>DesktopMoveExecutor.java</h1><pre class="source lang-java linenums">package com.example.jumbleddesktop;
+
+import com.example.jumbled.core.MoveProposal;
+
+import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+<span class="fc" id="L15">public class DesktopMoveExecutor {</span>
+
+<span class="fc" id="L17">    public record PlannedMove(Path source, Path destination) {}</span>
+
+    public List&lt;PlannedMove&gt; prepare(Path root, List&lt;MoveProposal&gt; proposals) throws IOException {
+<span class="fc" id="L20">        List&lt;PlannedMove&gt; moves = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L21">        Set&lt;Path&gt; sources = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L22">        Set&lt;Path&gt; destinations = new HashSet&lt;&gt;();</span>
+
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        for (MoveProposal proposal : proposals) {</span>
+<span class="fc" id="L25">            Path sourceName = singleName(proposal.fileName());</span>
+<span class="fc" id="L26">            Path source = root.resolve(sourceName);</span>
+<span class="pc bpc" id="L27" title="1 of 2 branches missed.">            String folderText = proposal.destinationFolder() == null ? &quot;&quot; : proposal.destinationFolder().strip();</span>
+<span class="pc bpc" id="L28" title="1 of 2 branches missed.">            Path folder = folderText.isEmpty() ? root : root.resolve(singleName(folderText));</span>
+<span class="pc bpc" id="L29" title="1 of 4 branches missed.">            String renamed = proposal.newFileName() == null || proposal.newFileName().isBlank()</span>
+<span class="fc" id="L30">                    ? sourceName.toString() : singleName(proposal.newFileName()).toString();</span>
+<span class="fc" id="L31">            PlannedMove move = new PlannedMove(source, folder.resolve(renamed));</span>
+
+<span class="fc bfc" id="L33" title="All 2 branches covered.">            if (!sources.add(source)) throw new IOException(&quot;The plan includes the same file twice: &quot; + sourceName);</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            if (!destinations.add(move.destination())) {</span>
+<span class="fc" id="L35">                throw new IOException(&quot;The plan sends multiple files to the same destination: &quot; + renamed);</span>
+            }
+<span class="fc" id="L37">            validate(move);</span>
+<span class="fc" id="L38">            moves.add(move);</span>
+<span class="fc" id="L39">        }</span>
+<span class="fc" id="L40">        return List.copyOf(moves);</span>
+    }
+
+    public void execute(PlannedMove move) throws IOException {
+<span class="fc" id="L44">        validate(move);</span>
+<span class="fc" id="L45">        Path folder = move.destination().getParent();</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">        if (Files.notExists(folder, LinkOption.NOFOLLOW_LINKS)) Files.createDirectory(folder);</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">        if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="nc" id="L48">            throw new IOException(&quot;Destination folder unavailable: &quot; + folder.getFileName());</span>
+        }
+<span class="fc" id="L50">        Files.move(move.source(), move.destination());</span>
+<span class="fc" id="L51">    }</span>
+
+    private void validate(PlannedMove move) throws IOException {
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (!Files.isRegularFile(move.source(), LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="fc" id="L55">            throw new IOException(&quot;File unavailable: &quot; + move.source().getFileName());</span>
+        }
+<span class="fc" id="L57">        Path folder = move.destination().getParent();</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (Files.exists(folder, LinkOption.NOFOLLOW_LINKS)</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">                &amp;&amp; !Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="nc" id="L60">            throw new IOException(&quot;Invalid destination folder: &quot; + folder.getFileName());</span>
+        }
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (Files.exists(move.destination(), LinkOption.NOFOLLOW_LINKS)) {</span>
+<span class="fc" id="L63">            throw new FileAlreadyExistsException(&quot;Destination already exists: &quot; + move.destination().getFileName());</span>
+        }
+<span class="fc" id="L65">    }</span>
+
+    private Path singleName(String text) {
+<span class="fc" id="L68">        String name = text.strip();</span>
+<span class="fc" id="L69">        Path path = Path.of(name);</span>
+<span class="pc bpc" id="L70" title="2 of 6 branches missed.">        if (name.isEmpty() || path.getRoot() != null || path.getNameCount() != 1</span>
+<span class="pc bpc" id="L71" title="4 of 8 branches missed.">                || name.equals(&quot;.&quot;) || name.equals(&quot;..&quot;) || name.endsWith(&quot;.&quot;) || name.endsWith(&quot; &quot;)</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">                || name.matches(&quot;.*[\\\\/:*?\&quot;&lt;&gt;|\\p{Cntrl}].*&quot;)) {</span>
+<span class="fc" id="L73">            throw new IllegalArgumentException(&quot;Use a safe single file or folder name: &quot; + text);</span>
+        }
+<span class="fc" id="L75">        return path;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

@@ -1,0 +1,104 @@
+@font-face { -fx-font-family: 'Inter'; -fx-src: url('fonts/Inter-Regular.ttf'); }
+.root { -fx-font-family: "Inter"; -fx-font-size: 14px; -fx-background-color: #f2f4ff; }
+.label { -fx-text-fill: #0F172A; }
+.sidebar { -fx-background-color: #ffffff; -fx-border-color: transparent #e1e5f5 transparent transparent; -fx-border-width: 0 1 0 0; }
+.brand-mark { -fx-min-width: 42px; -fx-min-height: 42px; -fx-alignment: center; -fx-background-color: linear-gradient(to bottom right, #3b82f6, #6554d9); -fx-background-radius: 13px; -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; }
+.brand-name { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #10182f; }
+.tagline, .muted { -fx-text-fill: #737b96; -fx-font-size: 12px; }
+.sidebar .separator *.line { -fx-border-color: #edf0f8; }
+.nav-button { -fx-alignment: center-left; -fx-graphic-text-gap: 12px; -fx-background-color: transparent; -fx-background-radius: 10px; -fx-text-fill: #4d5672; -fx-font-weight: 500; -fx-padding: 12px 14px; -fx-cursor: hand; }
+.nav-button:hover { -fx-background-color: #f3f5ff; }
+.nav-button.active { -fx-background-color: #eef1ff; -fx-text-fill: #3B82F6; -fx-font-weight: bold; }
+.nav-icon { -fx-fill: #69728d; }
+.nav-button.active .nav-icon { -fx-fill: #3B82F6; }
+.nav-button:disabled { -fx-opacity: 0.62; -fx-cursor: default; }
+.gemini-card { -fx-background-color: #f6f7ff; -fx-background-radius: 12px; -fx-padding: 14px; }
+.gemini-title { -fx-font-weight: bold; -fx-text-fill: #33406d; }
+.content-scroll, .rows-scroll { -fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent; }
+.content-scroll > .viewport, .rows-scroll > .viewport { -fx-background-color: transparent; }
+.content { -fx-background-color: linear-gradient(to bottom right, #edf1ff 0%, #f7f8fd 38%, #f5f6fc 100%); }
+.page-title { -fx-font-family: "Plus Jakarta Sans"; -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #11183f; }
+.subtitle { -fx-font-size: 15px; -fx-text-fill: #737b96; }
+.folder-picker { -fx-background-color: linear-gradient(to bottom right, #ffffff, #f4f6ff); -fx-border-color: #dce2fa; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-padding: 11px 13px; -fx-effect: dropshadow(gaussian, rgba(56, 76, 160, 0.06), 12, 0.08, 0, 3); }
+.eyebrow { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #78809c; }
+.folder-name { -fx-font-weight: bold; -fx-text-fill: #202951; }
+.card { -fx-background-color: rgba(255,255,255,0.96); -fx-background-radius: 15px; -fx-border-color: #dfe4f7; -fx-border-radius: 15px; -fx-padding: 18px; -fx-effect: dropshadow(gaussian, rgba(51, 69, 150, 0.045), 14, 0.08, 0, 3); }
+.section-title { -fx-font-family: "Plus Jakarta Sans"; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0F172A; }
+.section-icon { -fx-fill: #3B82F6; }
+.text-field { -fx-background-color: #fff; -fx-border-color: #dce1f0; -fx-border-radius: 9px; -fx-background-radius: 9px; -fx-padding: 11px 13px; -fx-prompt-text-fill: #9299ad; }
+.text-field:focused { -fx-border-color: #7182ed; }
+.button { -fx-font-family: "Inter"; -fx-cursor: hand; }
+.chip { -fx-background-color: #f1f3ff; -fx-text-fill: #4658d9; -fx-background-radius: 18px; -fx-border-color: #e3e7ff; -fx-border-radius: 18px; -fx-padding: 7px 13px; }
+.chip:hover { -fx-background-color: #e8ebff; }
+.primary { -fx-background-color: linear-gradient(to bottom right, #1E40AF, #3B82F6 58%, #818CF8); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 9px; -fx-padding: 11px 17px; -fx-effect: dropshadow(gaussian, rgba(64, 88, 232, 0.20), 10, 0.12, 0, 3); }
+.primary:hover { -fx-background-color: #334bd0; }
+.primary:disabled { -fx-opacity: 0.48; }
+.outline-button { -fx-background-color: white; -fx-text-fill: #4052ac; -fx-border-color: #dce1f4; -fx-border-radius: 9px; -fx-background-radius: 9px; -fx-padding: 9px 13px; }
+.outline-button:hover { -fx-background-color: #f6f7ff; }
+.status { -fx-text-fill: #68708f; -fx-font-size: 12px; }
+.helper-text { -fx-text-fill: #7b8299; -fx-font-size: 11px; }
+.summary-card { -fx-background-color: linear-gradient(to right, #e9edff, #f0f1ff 55%, #e9edff); -fx-border-color: #dfe4ff; -fx-border-radius: 14px; -fx-background-radius: 14px; -fx-padding: 15px 20px; -fx-alignment: center; }
+.summary-icon { -fx-opacity: 0.92; }
+.summary-card .separator *.line { -fx-border-color: #cbd3f6; }
+.summary-value { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #202954; }
+.table-header { -fx-background-color: #f6f7fc; -fx-background-radius: 8px; -fx-padding: 10px 12px; }
+.table-header .label { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #747c98; }
+.proposal-rows { -fx-background-color: white; }
+.proposal-row { -fx-background-color: white; -fx-border-color: transparent transparent #edf0f7 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 12px; }
+.scanned-files-card { -fx-min-height: 190px; }
+.scanned-file-row { -fx-background-color: white; -fx-border-color: transparent transparent #edf0f7 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 9px 12px; }
+.proposal-row:hover { -fx-background-color: #fafbff; }
+.history-list { -fx-background-color: transparent; }
+.history-entry { -fx-background-color: rgba(255,255,255,0.96); -fx-background-radius: 12px; -fx-border-color: #dfe4f7; -fx-border-radius: 12px; -fx-padding: 15px; }
+.file-badge { -fx-min-width: 42px; -fx-alignment: center; -fx-background-color: #eef1ff; -fx-background-radius: 5px; -fx-text-fill: #465bdb; -fx-font-size: 9px; -fx-font-weight: bold; -fx-padding: 5px 4px; }
+.file-pdf { -fx-background-color: #fff0f0; -fx-text-fill: #d74d55; }
+.file-jpg, .file-jpeg, .file-png, .file-webp { -fx-background-color: #f1edff; -fx-text-fill: #7356cb; }
+.file-doc, .file-docx, .file-txt, .file-ppt, .file-pptx, .file-xls, .file-xlsx { -fx-background-color: #edf4ff; -fx-text-fill: #3970c6; }
+.file-zip, .file-rar, .file-7z { -fx-background-color: #fff6e8; -fx-text-fill: #ac761e; }
+.row-primary { -fx-font-weight: 500; -fx-text-fill: #20284d; }
+.row-secondary { -fx-text-fill: #69728d; }
+.destination-label { -fx-text-fill: #3d55c8; -fx-font-weight: 500; }
+.movement-arrow { -fx-stroke: #9aa4c4; -fx-fill: #9aa4c4; -fx-stroke-width: 1.5px; }
+.state-label { -fx-font-size: 12px; -fx-font-weight: bold; }
+.ready, .applied { -fx-text-fill: #15925d; }
+.failed { -fx-text-fill: #c84848; }
+.state-indicator.ready, .state-indicator.applied { -fx-fill: #20a568; }
+.state-indicator.failed { -fx-fill: #cf4c4c; }
+.empty-state { -fx-text-fill: #8990a8; -fx-padding: 26px 16px; -fx-alignment: center; }
+.count-badge { -fx-background-color: #f0f2ff; -fx-background-radius: 14px; -fx-text-fill: #495bd1; -fx-padding: 6px 10px; -fx-font-weight: bold; -fx-font-size: 11px; }
+.tip-card { -fx-background-color: linear-gradient(to right, #fff8e9, #f0f1ff 76%); -fx-background-radius: 12px; -fx-border-color: #f1eddf; -fx-border-radius: 12px; -fx-padding: 14px 16px; }
+.tip-title { -fx-font-family: "Plus Jakarta Sans"; -fx-font-weight: bold; -fx-text-fill: #394783; }
+.error-detail { -fx-text-fill: #b34b4b; -fx-font-size: 11px; -fx-padding: 0 12px 8px 64px; }
+.browser-path { -fx-font-weight: bold; -fx-text-fill: #26335f; -fx-padding: 0 8px; }
+.browser-error { -fx-text-fill: #bd4545; -fx-font-size: 12px; }
+.list-view { -fx-background-color: #ffffff; -fx-border-color: #e1e5f2; -fx-border-radius: 9px; -fx-background-radius: 9px; }
+.list-cell { -fx-background-color: white; -fx-padding: 9px 11px; -fx-border-color: transparent transparent #eff1f7 transparent; -fx-border-width: 0 0 1 0; }
+.list-cell:filled:hover { -fx-background-color: #f5f7ff; }
+.browser-folder { -fx-font-weight: 500; -fx-text-fill: #25315d; }
+.browser-file { -fx-text-fill: #66708d; }
+.browser-back-button { -fx-background-color: #f1f3ff; -fx-background-radius: 9px; -fx-padding: 8px; -fx-min-width: 36px; -fx-min-height: 34px; -fx-cursor: hand; }
+.browser-back-button:hover { -fx-background-color: #e4e9ff; }
+.browser-view-button { -fx-background-color: transparent; -fx-background-radius: 8px; -fx-padding: 8px; -fx-min-width: 36px; -fx-min-height: 34px; -fx-cursor: hand; }
+.browser-view-button:hover { -fx-background-color: #eef1ff; }
+.browser-view-button:selected { -fx-background-color: #e4e9ff; -fx-border-color: #d1d9ff; -fx-border-radius: 8px; }
+.browser-grid-scroll { -fx-background: #ffffff; -fx-background-color: #ffffff; -fx-border-color: #e1e5f2; -fx-border-radius: 9px; -fx-background-radius: 9px; }
+.browser-grid-scroll > .viewport { -fx-background-color: #ffffff; }
+.folder-browser-list .scroll-bar:vertical { -fx-opacity: 0; -fx-pref-width: 0; -fx-min-width: 0; -fx-max-width: 0; }
+.folder-browser-list .scroll-bar:horizontal { -fx-opacity: 0; -fx-pref-height: 0; -fx-min-height: 0; -fx-max-height: 0; }
+.browser-tile { -fx-background-color: #ffffff; -fx-border-color: #e4e8f3; -fx-border-radius: 10px; -fx-background-radius: 10px; -fx-cursor: hand; }
+.browser-tile:hover { -fx-background-color: #f7f8ff; -fx-border-color: #aebbf4; -fx-effect: dropshadow(gaussian, rgba(50, 68, 150, 0.11), 10, 0.08, 0, 2); }
+.browser-folder-preview, .browser-file-preview { -fx-background-color: linear-gradient(to bottom right, #f2f5ff, #e8edff); -fx-background-radius: 7px; -fx-alignment: center; }
+.browser-folder-preview { -fx-background-color: linear-gradient(to bottom right, #fff8e7, #fff0c7); }
+.browser-tile-name { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #263257; }
+.browser-tile-details { -fx-font-size: 10px; -fx-text-fill: #7c849c; }
+
+.root { -fx-font-family: 'Inter'; -fx-text-fill: #0F172A; }
+.page-title, .section-title, .tip-title { -fx-font-family: 'Plus Jakarta Sans'; }
+.brand-wordmark { -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 5, 0, 0, 1); }
+.nav-button, .button, .row-primary, .destination-label, .count-badge { -fx-font-family: 'Inter'; }
+.nav-button { -fx-font-weight: 500; }
+.primary { -fx-background-color: linear-gradient(to right, #1E40AF, #3B82F6, #818CF8); }
+
+.instruction-area { -fx-background-color: #ffffff; -fx-background-radius: 10px; -fx-border-color: #dce2f2; -fx-border-radius: 10px; -fx-padding: 8px; -fx-font-family: 'Inter'; -fx-font-size: 13px; }
+.instruction-area:focused { -fx-border-color: #4f70ed; }
+.instruction-area .content { -fx-background-color: transparent; }

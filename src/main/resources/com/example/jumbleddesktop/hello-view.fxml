@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import com.example.jumbleddesktop.SvgIcon?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.jumbleddesktop.HelloController" stylesheets="@jumbled.css" styleClass="root">
+  <left>
+    <VBox prefWidth="230" minWidth="210" styleClass="sidebar" spacing="18">
+      <padding><Insets top="28" right="20" bottom="22" left="20"/></padding>
+      <ImageView fitWidth="190" fitHeight="66" preserveRatio="true" smooth="true" styleClass="brand-wordmark"><image><Image url="@branding/jumbled-wordmark-light.png"/></image></ImageView>
+      <Separator/>
+      <VBox spacing="8" styleClass="navigation">
+          <Button fx:id="overviewNavButton" text="Overview" onAction="#onOverviewClick" styleClass="nav-button,active" maxWidth="Infinity"><graphic><SvgIcon iconName="home" iconSize="20" iconColor="#4058e8"/></graphic></Button>
+        <Button fx:id="organizeNavButton" text="Organize" onAction="#onOrganizeTabClick" styleClass="nav-button" maxWidth="Infinity"><graphic><SvgIcon iconName="organize" iconSize="20" iconColor="#69728d"/></graphic></Button>
+        <Button fx:id="historyNavButton" text="History" onAction="#onHistoryClick" styleClass="nav-button" maxWidth="Infinity">
+          <graphic><SvgIcon iconName="history" iconSize="20" iconColor="#69728d"/></graphic>
+        </Button>
+        <Button text="Settings" styleClass="nav-button" maxWidth="Infinity" disable="true">
+          <tooltip><Tooltip text="Coming soon"/></tooltip>
+          <graphic><SvgIcon iconName="settings" iconSize="20" iconColor="#69728d"/></graphic>
+        </Button>
+      </VBox>
+      <Region VBox.vgrow="ALWAYS"/>
+      <VBox styleClass="gemini-card" spacing="6"><HBox alignment="CENTER_LEFT" spacing="8"><SvgIcon iconName="sparkles" iconSize="20" iconColor="#4f62df"/><Label text="Jumbled AI" styleClass="gemini-title"/></HBox><Label text="Custom AI organization" styleClass="muted" wrapText="true"/></VBox>
+    </VBox>
+  </left>
+  <center>
+    <StackPane>
+    <ScrollPane fx:id="overviewView" fitToWidth="true" styleClass="content-scroll" pannable="true">
+      <content>
+        <VBox spacing="18" styleClass="content" minWidth="590">
+          <padding><Insets top="28" right="32" bottom="24" left="32"/></padding>
+          <HBox alignment="CENTER_LEFT" spacing="20">
+            <VBox spacing="5"><Label text="Welcome to Jumbled!" styleClass="page-title"/><Label text="Organize your files easily with the power of AI." styleClass="subtitle"/></VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_LEFT" spacing="5" styleClass="folder-picker"><Label text="SELECTED FOLDER" styleClass="eyebrow"/><HBox alignment="CENTER_LEFT" spacing="10"><Label fx:id="folderName" text="No folder selected" styleClass="folder-name"/><Button text="Choose folder" onAction="#onChooseFolderClick" styleClass="outline-button"><tooltip><Tooltip text="Browse in Windows Explorer and select a file inside the folder to organize. Use Explorer's View menu for thumbnails."/></tooltip><graphic><SvgIcon iconName="folder" iconSize="17" iconColor="#344273"/></graphic></Button></HBox></VBox>
+          </HBox>
+          <VBox spacing="13" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><Label text="Your Instruction" styleClass="section-title"><graphic><SvgIcon iconName="wand" iconSize="24" iconColor="#4058e8"/></graphic></Label><Region HBox.hgrow="ALWAYS"/><Label text="Describe the moves you want to make" styleClass="muted"/></HBox>
+            <FlowPane hgap="9" vgap="8">
+              <Button text="Move PDFs" userData="Move all PDFs into SCD Labs" onAction="#onQuickActionClick" styleClass="chip"/>
+              <Button text="Move JPGs" userData="Move all .jpg files into Images" onAction="#onQuickActionClick" styleClass="chip"/>
+              <Button text="Organize by Subject" userData="Organize my documents by subject into course folders" onAction="#onQuickActionClick" styleClass="chip">
+                <tooltip><Tooltip text="Fills a simple instruction. For custom course organization, use Organize."/></tooltip>
+              </Button>
+              <Button text="Separate Screenshots" userData="Separate screenshots into a Screenshots folder" onAction="#onQuickActionClick" styleClass="chip">
+                <tooltip><Tooltip text="Fills a starter instruction. Screenshot recognition needs the planned AI integration."/></tooltip>
+              </Button>
+            </FlowPane>
+            <HBox spacing="10" alignment="CENTER_LEFT"><TextField fx:id="instructionField" promptText="For example: Move all PDFs into SCD Labs" onAction="#onPreviewClick" HBox.hgrow="ALWAYS"/><Button fx:id="previewButton" text="Preview changes" onAction="#onPreviewClick" styleClass="primary"><graphic><SvgIcon iconName="wand" iconSize="18" iconColor="#ffffff"/></graphic></Button></HBox>
+            <Label text="Overview handles straightforward file moves. Use Organize for custom AI plans and suggested renames." styleClass="helper-text" wrapText="true"/>
+            <Label fx:id="statusText" text="Choose a folder to get started." styleClass="status" wrapText="true"/>
+          </VBox>
+          <HBox spacing="12" styleClass="summary-card">
+            <HBox spacing="12" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS"><SvgIcon iconName="files" iconSize="34" iconColor="#4774ed" styleClass="summary-icon"/><VBox spacing="4"><Label text="FILES SCANNED" styleClass="eyebrow"/><Label fx:id="filesCount" text="—" styleClass="summary-value"/></VBox></HBox>
+            <Separator orientation="VERTICAL"/>
+            <HBox spacing="12" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS"><SvgIcon iconName="layers" iconSize="34" iconColor="#7c8ff0" styleClass="summary-icon"/><VBox spacing="4"><Label text="FILE TYPES" styleClass="eyebrow"/><Label fx:id="typesCount" text="—" styleClass="summary-value"/></VBox></HBox>
+            <Separator orientation="VERTICAL"/>
+            <HBox spacing="12" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS"><SvgIcon iconName="clock" iconSize="34" iconColor="#536fed" styleClass="summary-icon"/><VBox spacing="4"><Label text="ESTIMATED TIME" styleClass="eyebrow"/><Label fx:id="timeEstimate" text="—" styleClass="summary-value"/></VBox></HBox>
+          </HBox>
+          <VBox spacing="10" styleClass="card scanned-files-card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><Label text="Scanned Files" styleClass="section-title"><graphic><SvgIcon iconName="files" iconSize="22" iconColor="#202e75"/></graphic></Label><Region HBox.hgrow="ALWAYS"/><Label fx:id="scannedFilesCount" text="0 files" styleClass="count-badge"/></HBox>
+            <ScrollPane fitToWidth="true" prefHeight="190" minHeight="110" styleClass="rows-scroll"><content><VBox fx:id="scannedFileRows" spacing="0" styleClass="proposal-rows"/></content></ScrollPane>
+          </VBox>
+          <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10"><VBox spacing="3"><Label text="Proposed Changes" styleClass="section-title"><graphic><SvgIcon iconName="files" iconSize="22" iconColor="#202e75"/></graphic></Label><Label fx:id="previewCaption" text="Preview the instruction to review planned file moves." styleClass="muted"/></VBox><Region HBox.hgrow="ALWAYS"/><Label fx:id="proposalCount" text="0 moves" styleClass="count-badge"/></HBox>
+            <GridPane styleClass="table-header" hgap="12"><columnConstraints><ColumnConstraints minWidth="190" hgrow="ALWAYS"/><ColumnConstraints minWidth="100" hgrow="ALWAYS"/><ColumnConstraints minWidth="140" hgrow="ALWAYS"/><ColumnConstraints minWidth="88"/></columnConstraints><Label text="FILE" GridPane.columnIndex="0"/><Label text="CURRENT LOCATION" GridPane.columnIndex="1"/><Label text="PROPOSED DESTINATION" GridPane.columnIndex="2"/><Label text="STATUS" GridPane.columnIndex="3"/></GridPane>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="rows-scroll"><content><VBox fx:id="proposalRows" spacing="0" styleClass="proposal-rows"/></content></ScrollPane>
+          </VBox>
+          <HBox alignment="CENTER_LEFT" spacing="10"><VBox styleClass="tip-card" HBox.hgrow="ALWAYS" spacing="4"><Label text="Review every proposed move before applying." styleClass="tip-title"><graphic><SvgIcon iconName="wand" iconSize="21" iconColor="#efa72e"/></graphic></Label><Label text="Jumbled will only move files after you approve the preview." styleClass="muted" wrapText="true"/></VBox><Button text="Reset" onAction="#onResetClick" styleClass="outline-button"/><Button text="Cancel" onAction="#onCancelClick" styleClass="outline-button"/><Button fx:id="organizeButton" text="Apply changes" onAction="#onOrganizeClick" disable="true" styleClass="primary"><graphic><SvgIcon iconName="check-circle" iconSize="18" iconColor="#ffffff"/></graphic></Button></HBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+    <ScrollPane fx:id="organizeView" fitToWidth="true" styleClass="content-scroll" pannable="true" visible="false" managed="false">
+      <content>
+        <VBox spacing="18" styleClass="content" minWidth="590">
+          <padding><Insets top="28" right="32" bottom="24" left="32"/></padding>
+          <HBox alignment="CENTER_LEFT" spacing="20">
+            <VBox spacing="5"><Label text="AI ORGANIZE" styleClass="page-title"/><Label text="Describe the result you want. Gemini will prepare a reviewable plan." styleClass="subtitle"/></VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_LEFT" spacing="5" styleClass="folder-picker"><Label text="SELECTED FOLDER" styleClass="eyebrow"/><HBox alignment="CENTER_LEFT" spacing="10"><Label fx:id="organizeFolderName" text="No folder selected" styleClass="folder-name"/><Button text="Choose folder" onAction="#onChooseFolderClick" styleClass="outline-button"><graphic><SvgIcon iconName="folder" iconSize="17" iconColor="#344273"/></graphic></Button></HBox></VBox>
+          </HBox>
+          <VBox spacing="13" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="10"><Label text="What should Jumbled do?" styleClass="section-title"><graphic><SvgIcon iconName="sparkles" iconSize="23" iconColor="#4058e8"/></graphic></Label><Region HBox.hgrow="ALWAYS"/><Label text="Custom AI instructions" styleClass="muted"/></HBox>
+            <FlowPane hgap="9" vgap="8">
+              <Button text="Sort by file type" userData="Sort files into clearly named folders by file type" onAction="#onAIQuickActionClick" styleClass="chip"/>
+              <Button text="Group course files" userData="Group course files into folders by course and topic using their filenames" onAction="#onAIQuickActionClick" styleClass="chip"/>
+              <Button text="Rename images" userData="Rename image files descriptively based on their current filenames, preserving their extensions" onAction="#onAIQuickActionClick" styleClass="chip"/>
+            </FlowPane>
+            <TextArea fx:id="organizeInstructionField" promptText="For example: group course files by subject, and give image files clearer names based on their filenames" prefRowCount="3" wrapText="true" styleClass="instruction-area"/>
+            <Label text="Gemini gets file names and metadata. Image contents are sent only when your instruction asks about them. Review suggested names carefully; Gemini can misidentify people." styleClass="helper-text" wrapText="true"/>
+            <HBox alignment="CENTER_LEFT" spacing="10"><Label fx:id="aiStatusText" text="Choose a folder and describe how to organize it." styleClass="status" wrapText="true" HBox.hgrow="ALWAYS"/><Button fx:id="aiPreviewButton" text="Ask Gemini for a preview" onAction="#onAIPreviewClick" styleClass="primary"><graphic><SvgIcon iconName="wand" iconSize="18" iconColor="#ffffff"/></graphic></Button></HBox>
+          </VBox>
+          <VBox spacing="12" styleClass="card" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="10"><VBox spacing="3"><Label text="AI proposed changes" styleClass="section-title"><graphic><SvgIcon iconName="files" iconSize="22" iconColor="#202e75"/></graphic></Label><Label fx:id="aiPreviewCaption" text="Your files will not change until you approve the preview." styleClass="muted"/></VBox><Region HBox.hgrow="ALWAYS"/><Label fx:id="aiProposalCount" text="0 changes" styleClass="count-badge"/></HBox>
+            <GridPane styleClass="table-header" hgap="12"><columnConstraints><ColumnConstraints minWidth="190" hgrow="ALWAYS"/><ColumnConstraints minWidth="100" hgrow="ALWAYS"/><ColumnConstraints minWidth="160" hgrow="ALWAYS"/><ColumnConstraints minWidth="88"/></columnConstraints><Label text="FILE" GridPane.columnIndex="0"/><Label text="CURRENT LOCATION" GridPane.columnIndex="1"/><Label text="PROPOSED DESTINATION / NAME" GridPane.columnIndex="2"/><Label text="STATUS" GridPane.columnIndex="3"/></GridPane>
+            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="rows-scroll"><content><VBox fx:id="aiProposalRows" spacing="0" styleClass="proposal-rows"/></content></ScrollPane>
+          </VBox>
+          <HBox alignment="CENTER_RIGHT" spacing="10"><Button text="Clear" onAction="#onClearAIInstructionClick" styleClass="outline-button"/><Button text="Cancel preview" onAction="#onCancelAIPreviewClick" styleClass="outline-button"/><Button fx:id="aiApplyButton" text="Apply approved changes" onAction="#onApplyAIChangesClick" disable="true" styleClass="primary"><graphic><SvgIcon iconName="check-circle" iconSize="18" iconColor="#ffffff"/></graphic></Button></HBox>
+        </VBox>
+      </content>
+    </ScrollPane>
+    <ScrollPane fx:id="historyView" fitToWidth="true" styleClass="content-scroll" pannable="true" visible="false" managed="false">
+      <content>
+        <VBox spacing="18" styleClass="content" minWidth="590">
+          <padding><Insets top="28" right="32" bottom="24" left="32"/></padding>
+          <VBox spacing="5"><Label text="HISTORY" styleClass="page-title"/><Label text="Review applied changes and restore a whole apply when you need to." styleClass="subtitle"/></VBox>
+          <Label fx:id="historyStatus" text="Applied changes are saved on this computer." styleClass="status" wrapText="true"/>
+          <VBox fx:id="historyRows" spacing="10" styleClass="history-list" VBox.vgrow="ALWAYS"/>
+        </VBox>
+      </content>
+    </ScrollPane>
+    </StackPane>
+  </center>
+</BorderPane>

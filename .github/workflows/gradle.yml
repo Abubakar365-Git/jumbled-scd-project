@@ -1,0 +1,38 @@
+name: Gradle verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java 24
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '24'
+          cache: gradle
+      - name: Make the Gradle wrapper executable
+        run: chmod +x gradlew
+      - name: Run tests, coverage, static analysis, and package build
+        run: ./gradlew --no-daemon clean check pmdMain portableDistribution
+      - name: Save verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jumbled-verification-reports
+          path: |
+            build/reports/tests/test
+            build/reports/jacoco/test
+            build/reports/pmd
+            build/distributions/jumbled-desktop-1.0.0.zip
+          if-no-files-found: warn
